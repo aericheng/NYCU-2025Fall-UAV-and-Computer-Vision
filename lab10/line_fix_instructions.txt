@@ -1,0 +1,104 @@
+=== 解決歪斜黑線導致 Phase 卡住的問題 ===
+
+問題分析：
+- 助教手貼的黑線會歪斜
+- 導致線型判斷錯誤 (HORIZONTAL/VERTICAL/DIAGONAL)
+- Phase 無法正常切換
+
+=== 解決方案：3 個關鍵修改 ===
+
+【修改 1】改進線型判斷 (約第 136 行附近)
+---------------------------------
+找到這段程式碼：
+```python
+line_type = "UNKNOWN"
+if 0.5 < ratio < 2.0:
+    line_type = "DIAGONAL"
+elif ratio >= 2.0:
+    line_type = "VERTICAL"
+else:
+    line_type = "HORIZONTAL"
+```
+
+改為：
+```python
+# 🔥 改用角度判斷，更寬容
+angle = math.degrees(math.atan2(abs(vy), abs(vx)))
+
+line_type = "UNKNOWN"
+if 25 < angle < 65:      # 斜線 (25-65° 範圍很寬)
+    line_type = "DIAGONAL"
+elif angle >= 65:         # 垂直 (>65°)
+    line_type = "VERTICAL"  
+else:                     # 水平 (<25°)
+    line_type = "HORIZONTAL"
+```
+
+【修改 2】顯示角度資訊 (約第 155 行)
+---------------------------------
+找到：
+```python
+cv2.putText(frame, f"Main Line Area: {int(area)}", ...)
+```
+
+改為：
+```python
+cv2.putText(frame, f"Area: {int(area)}, Angle: {int(angle)}deg, Type: {line_type}", 
+           (10, h-20), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
+```
+
+【修改 3】Phase 0 加入超時強制切換 (約第 360 行)
+---------------------------------
+在 Phase 0 的 if line_type == "DIAGONAL": 之後加入：
+
+```python
+if line_type == "DIAGONAL":
+    line_stable_counter += 1
+    stuck_counter = 0
+    if line_stable_counter > 3:
+        # 原有的切換邏輯
+        ...
+else:
+    line_stable_counter = 0
+    stuck_counter += 1
+    # 🔥 新增：超時強制切換
+    elapsed_time = time.time() - phase_start_time
+    if elapsed_time > 15 and stuck_counter > 30:
+        print("[Phase 0 WARNING] Timeout 15s! Force switch to Phase 1")
+        phase_completed[0] = True
+        flight_phase = 1
+        line_stable_counter = 0
+        stuck_counter = 0
+        phase_start_time = time.time()
+        y_pid.initialize()
+        x_pid.initialize()
+        z_pid.initialize()
+```
+
+【重要】記得在開始循線時初始化 phase_start_time：
+在 STATE_SEARCH_ARUCO 裡面，找到：
+```python
+current_state = STATE_TRACK_LINE
+flight_phase = 0
+line_stable_counter = 0
+```
+
+改為：
+```python
+current_state = STATE_TRACK_LINE
+flight_phase = 0
+line_stable_counter = 0
+phase_start_time = time.time()  # 🔥 加這行
+stuck_counter = 0
+```
+
+=== 效果 ===
+1. ✅ 線型判斷更寬容 (25-65° 都算斜線)
+2. ✅ 畫面顯示角度資訊，方便調整
+3. ✅ 15 秒超時自動跳過，不會卡住
+4. ✅ 可以應對歪斜的黑線
+
+=== 如果還是有問題 ===
+- 可以把角度範圍再放更寬：20-70°
+- 可以把超時時間縮短：10 秒
+- 可以把 stuck_counter > 30 改成 > 20 (更快反應)

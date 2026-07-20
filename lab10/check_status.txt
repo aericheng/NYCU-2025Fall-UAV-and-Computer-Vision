@@ -1,0 +1,50 @@
+# 檢查你的程式碼是否已經做好準備
+
+## 已完成：
+✅ 1. phase_start_time = 0  (第 210 行)
+✅ 2. stuck_counter = 0     (第 212 行)  
+✅ 3. 角度判斷邏輯         (第 138-148 行)
+
+## 還需要手動修改的地方：
+
+### 修改 1: 顯示角度資訊 (約第 160 行附近)
+找到這行：
+```python
+cv2.putText(frame, f"Main Line Area: {int(area)}, Angle: {int(angle)}deg, Type: {line_type}", 
+```
+如果沒有 `Angle: {int(angle)}deg`，請加上。
+
+### 修改 2: Phase 0 加入超時邏輯 (約第 360-380 行)
+找到 Phase 0 的程式碼段落，在 `if line_type == "DIAGONAL":` 的 else 分支加入：
+
+```python
+else:
+    line_stable_counter = 0
+    stuck_counter += 1  # 🔥 加這行
+    # 🔥 加入超時強制切換
+    elapsed_time = time.time() - phase_start_time
+    if elapsed_time > 15 and stuck_counter > 30:
+        print("[Phase 0 WARNING] Timeout 15s! Force switch")
+        phase_completed[0] = True
+        flight_phase = 1
+        line_stable_counter = 0
+        stuck_counter = 0
+        phase_start_time = time.time()
+        y_pid.initialize()
+        x_pid.initialize()
+        z_pid.initialize()
+```
+
+### 修改 3: 初始化 phase_start_time
+在對齊完成開始循線時 (約第 297 行)，找到：
+```python
+current_state = STATE_TRACK_LINE
+flight_phase = 0
+line_stable_counter = 0
+```
+在後面加上：
+```python
+phase_start_time = time.time()  # 🔥 加這行
+```
+
+這樣就完成了！

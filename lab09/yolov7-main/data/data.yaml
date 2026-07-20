@@ -1,0 +1,13 @@
+train: C:/Users/user/Downloads/yolov7-main/yolov7-main/data/train/images
+val: C:/Users/user/Downloads/yolov7-main/yolov7-main/data/valid/images
+test:
+
+nc: 2
+names: ['Carna', 'Melody']
+
+roboflow:
+  workspace: taica-3r4k4
+  project: uav-lab9-5b7ze
+  version: 2
+  license: MIT
+  url: https://universe.roboflow.com/taica-3r4k4/uav-lab9-5b7ze/dataset/2

@@ -36,7 +36,7 @@ cv2.calibrateCamera
 |------|-------------|
 | [Tello_Video/Tello_Video/lab5.py](Tello_Video/Tello_Video/lab5.py) | Calibration main script |
 | [calibrate.xml](calibrate.xml) | Calibration result (used by later labs) |
-| `pyimagesearch/pid.py` | PID controller (shared across labs) |
+| [Tello_Video/Tello_Video/pyimagesearch/pid.py](Tello_Video/Tello_Video/pyimagesearch/pid.py) | PID controller (same implementation reused across later labs) |
 
 ---
 

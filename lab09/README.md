@@ -60,12 +60,11 @@ Sample frames extracted from `output_result.mp4`:
 | File | Description |
 |------|-------------|
 | [yolov7-main/lab9.py](yolov7-main/lab9.py) | Inference main script |
-| `yolov7-main/yolov7-tiny.pt` | YOLOv7-tiny pretrained backbone |
-| `yolov7-main/traced_model.pt` | TorchScript exported model |
-| `yolov7-main/demo_src.mp4` | Input demo video |
-| `yolov7-main/output_result.mp4` | Output annotated video |
-| `yolov7-main/train.py` | Training script |
-| `yolov7-main/detect.py` | Standard YOLOv7 detection script |
+| [yolov7-main/demo_src.mp4](yolov7-main/demo_src.mp4) | Input demo video |
+| [yolov7-main/output_result.mp4](yolov7-main/output_result.mp4) | Output annotated video |
+| [yolov7-main/train.py](yolov7-main/train.py) | Training script |
+| [yolov7-main/detect.py](yolov7-main/detect.py) | Standard YOLOv7 detection script |
+| `yolov7-main/yolov7-tiny.pt`, `yolov7-main/traced_model.pt` | Pretrained backbone / TorchScript export — **not included in this repo** (regenerate via `train.py` or download from the [upstream YOLOv7 release](https://github.com/WongKinYiu/yolov7/releases)) |
 
 ---
 
@@ -73,7 +72,7 @@ Sample frames extracted from `output_result.mp4`:
 
 ```bash
 cd lab09/yolov7-main
-python train.py --weights yolov7-tiny.pt --data data/custom.yaml \
+python train.py --weights yolov7-tiny.pt --data data/data.yaml \
                 --epochs 100 --batch-size 16 --name yolov7-lab09
 ```
 

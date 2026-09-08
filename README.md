@@ -18,13 +18,17 @@ experimental platform. It starts from fundamental image processing algorithms
 (color filtering, histogram equalization, connected-component analysis),
 progresses through camera calibration, ArUco marker pose estimation, and PID
 control, and culminates in autonomous flight systems that combine YOLOv7
-object detection, face tracking, and multi-stage decision logic. Four local
-lab folders (`Lab1`, `Lab2`, `Lab9`, `Final-local`) that had never previously
-been pushed to GitHub are also included, alongside the already-published lab
-series.
+object detection, face tracking, and multi-stage decision logic. One local
+folder (`Final-local`) that had never previously been pushed to GitHub is
+also included, alongside the already-published lab series. Three other local
+folders (`Lab1`, `Lab2`, `Lab9`) were found to be superseded duplicates of the
+already-published `lab01`/`lab02`/`lab09` — same underlying solutions, only
+differing in file layout and whitespace — and were removed.
 本作業集涵蓋十次無人機視覺控制課程實驗、期中與期末專題，主題涵蓋基礎影像處理、相機校正、
-ArUco 姿態估測、PID 控制，直至結合 YOLOv7 物件偵測與人臉追蹤的自主飛行任務。另外收錄四份
-先前從未上傳過的本機實驗資料夾。
+ArUco 姿態估測、PID 控制，直至結合 YOLOv7 物件偵測與人臉追蹤的自主飛行任務。另外收錄一份
+先前從未上傳過的本機實驗資料夾（`Final-local`）。另外三個本機資料夾（`Lab1`、`Lab2`、
+`Lab9`）經逐檔比對確認為已上傳版本（`lab01`/`lab02`/`lab09`）的重複舊版，內容相同、僅檔案
+結構與空白差異，已移除。
 
 ## Contents ｜ 內容
 
@@ -49,25 +53,15 @@ ArUco 姿態估測、PID 控制，直至結合 YOLOv7 物件偵測與人臉追�
 
 | Folder | Topic | Summary |
 |--------|-------|---------|
-| [Lab1](Lab1/) | Basic Image Processing — local copy（本機作業版本） | A separate local attempt at the Lab 1 image-processing questions (color filtering, contrast enhancement, edge detection), structured as `q1_1/`, `q1_2/`, `q2/`, `q3/`. Distinct from the already-published `lab01/`. |
-| [Lab2](Lab2/) | Histogram Processing — local copy（本機作業版本） | A separate local attempt at the Lab 2 histogram questions (histogram equalization variants, Otsu's thresholding), structured as `q1_a/`, `q1_b/`, `q2/`. Distinct from the already-published `lab02/`. |
-| [Lab9](Lab9/) | YOLOv7 Object Detection — driver script（驅動腳本與示範影片） | The course-specific driver script (`lab9.py`) and Roboflow dataset config (`data.yaml`) written for Lab 9, plus the demo input/output videos, extracted out of a local YOLOv7 clone. The upstream YOLOv7 source code, pretrained/exported weights, training dataset, and training-run checkpoints (several GB) were excluded as third-party/regenerable content — see Notes. |
-| [Final-local](Final-local/) | Final Integrated Mission — earlier local draft（本機較早草稿版本） | An earlier, independently-developed local draft of the final project's `final.py` and `camera_cali.py` (verified to differ line-by-line from the version already published under `final/`), plus the YOLOv7 utility modules (`models/`, `utils/`, `pyimagesearch/`) needed to run it. The trained weight file (`best.pt`, ~46MB) was excluded — an identical copy is already preserved in the published `final/best.pt`. |
+| [Final-local](Final-local/) | Final Integrated Mission — earlier local draft（本機較早草稿版本） | An earlier, independently-developed local draft of the final project's `final.py` and `camera_cali.py` (verified to differ line-by-line from the version already published under `final/` — it implements a different approach, wall-line-following/grid-analysis via a `DroneController` class, versus the published version's doll-detection pipeline), plus the YOLOv7 utility modules (`models/`, `utils/`, `pyimagesearch/`) needed to run it. The trained weight file (`best.pt`, ~46MB) was excluded — an identical copy is already preserved in the published `final/best.pt`. |
 
 ## Notes
 
 `lab01`–`lab10`, `midterm`, and `final` were merged in directly at the repo
 root (the source repository's own commit history — a single initial commit —
 has been preserved) since the source repository already used this course-notes
-layout. `Lab9`'s local YOLOv7 clone (`yolov7-main/`) excluded the official
-YOLOv7 source code, `cfg/`, `tools/`, `deploy/`, `paper/`, `requirements.txt`,
-the pretrained/exported weight files (`yolov7-tiny.pt`, `traced_model.pt`), the
-Roboflow training/validation image set, and the `runs/` training-checkpoint
-directory (~2.5GB) — please install YOLOv7 separately
-(https://github.com/WongKinYiu/yolov7) if you need to re-run `lab9.py`.
-`Final-local` similarly excludes `best.pt` (already archived under `final/`).
-Two small submission zip files (`Lab1.zip`, `Lab2.zip`) that exactly duplicated
-the loose files were also excluded. The `Final-local` folder is named with a
-hyphen rather than matching-case `Final/` because this filesystem is
-case-insensitive and the source repository already has a `final/` folder at
-root — an exact-case variant would silently collide with it.
+layout. `Final-local` excludes `best.pt` (already archived under `final/`).
+The `Final-local` folder is named with a hyphen rather than matching-case
+`Final/` because this filesystem is case-insensitive and the source
+repository already has a `final/` folder at root — an exact-case variant
+would silently collide with it.

@@ -9,3 +9,4 @@ Thumbs.db
 .venv/
 venv/
 .ipynb_checkpoints/
+__MACOSX/

@@ -65,3 +65,8 @@ The `Final-local` folder is named with a hyphen rather than matching-case
 `Final/` because this filesystem is case-insensitive and the source
 repository already has a `final/` folder at root — an exact-case variant
 would silently collide with it.
+
+## 課程資料說明 / Course materials
+
+老師／助教發的作業說明與講義屬授課教師的著作，已從本 repo 移除；需要題目請向該課程索取。課程提供、執行程式所需的檔案（程式框架、測試程式、輸入資料等）仍保留。
+Instructor-provided assignment handouts and slides have been removed from this repository; please obtain them from the course. Course-provided files needed to run the code (starter code, test benches, input data) are kept.
